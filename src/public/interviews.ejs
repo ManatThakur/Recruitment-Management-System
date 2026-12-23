@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: #2563eb;
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #eef2ff;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 7px;
+        }
+
+        .schedule {
+            background: #16a34a;
+            color: white;
+            padding: 9px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        form {
+            min-width: 160px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top">
+        <div>
+            <h1>Interview Management</h1>
+            <p class="subtitle">
+                Manage and track candidate interviews
+            </p>
+            <a href="/" class="back-btn">
+            Back to Dashboard
+        </a>
+        </div>
+
+        <a href="/interviews/schedule" class="btn">
+            + Schedule Interview
+        </a>
+    </div>
+
+    <div class="table-container">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Candidate Name</th>
+                <th>Job Position</th>
+                <th>Interview Date</th>
+                <th>Interview Time</th>
+                <th>Interview Type</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <% if (applicants && applicants.length > 0) { %>
+
+                <% applicants.forEach(applicant => { %>
+
+                    <%
+                        const interview = interviews.find(
+                            item => item.applicantId &&
+                            item.applicantId.toString() === applicant._id.toString()
+                        );
+                    %>
+
+                    <tr>
+
+                        <td><%= applicant.name %></td>
+
+                        <td><%= applicant.jobTitle || '-' %></td>
+
+                        <td>
+                            <%= interview && interview.interviewDate
+                                ? new Date(interview.interviewDate).toLocaleDateString('en-IN')
+                                : 'Not Scheduled' %>
+                        </td>
+
+                        <td>
+                            <%= interview ? interview.interviewTime : '-' %>
+                        </td>
+
+                        <td>
+                            <%= interview ? interview.interviewMode : '-' %>
+                        </td>
+
+                        <td>
+                            <%= interview ? interview.interviewStatus : 'Pending' %>
+                        </td>
+
+                        <td>
+
+                            <form action="/interviews/inter/<%= applicant._id %>"
+                                  method="POST">
+
+                                <input
+                                    type="date"
+                                    name="interviewDate"
+                                    value="<%= interview && interview.interviewDate
+                                        ? new Date(interview.interviewDate).toISOString().slice(0,10)
+                                        : '' %>"
+                                    required
+                                >
+
+                                <input
+                                    type="time"
+                                    name="interviewTime"
+                                    value="<%= interview ? interview.interviewTime : '' %>"
+                                    required
+                                >
+
+                                <select name="interviewMode" required>
+                                    <option value="">Select Type</option>
+
+                                    <option value="In-Person"
+                                        <%= interview && interview.interviewMode === 'In-Person' ? 'selected' : '' %>>
+                                        In-Person
+                                    </option>
+
+                                    <option value="Video Call"
+                                        <%= interview && interview.interviewMode === 'Video Call' ? 'selected' : '' %>>
+                                        Video Call
+                                    </option>
+
+                                    <option value="Phone Call"
+                                        <%= interview && interview.interviewMode === 'Phone Call' ? 'selected' : '' %>>
+                                        Phone Call
+                                    </option>
+                                </select>
+
+                                <select name="interviewStatus" required>
+
+                                    <option value="Scheduled"
+                                        <%= interview && interview.interviewStatus === 'Scheduled' ? 'selected' : '' %>>
+                                        Scheduled
+                                    </option>
+
+                                    <option value="Completed"
+                                        <%= interview && interview.interviewStatus === 'Completed' ? 'selected' : '' %>>
+                                        Completed
+                                    </option>
+
+                                    <option value="Cancelled"
+                                        <%= interview && interview.interviewStatus === 'Cancelled' ? 'selected' : '' %>>
+                                        Cancelled
+                                    </option>
+
+                                </select>
+
+                                <button type="submit" class="schedule">
+                                    <%= interview ? 'Update Interview' : 'Schedule Interview' %>
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                <% }) %>
+
+            <% } else { %>
+
+                <tr>
+                    <td colspan="7" class="empty">
+                        No applicants found.
+                    </td>
+                </tr>
+
+            <% } %>
+
+        </tbody>
+
+    </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

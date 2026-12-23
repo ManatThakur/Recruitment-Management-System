@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecruitPro - Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6fb;
+            color: #252b3b;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            min-height: 100vh;
+            background: #101c36;
+            color: white;
+            padding: 28px 18px;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+
+        .sidebar-subtitle {
+            color: #aab7d0;
+            font-size: 13px;
+            margin-bottom: 40px;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sidebar nav a {
+            display: block;
+            padding: 14px 16px;
+            color: #d2d9e8;
+            text-decoration: none;
+            font-size: 15px;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            background: #294b82;
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 30px 35px;
+            min-width: 0;
+        }
+
+        /* Header */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            gap: 20px;
+        }
+
+        .topbar h1 {
+            font-size: 28px;
+            color: #172440;
+            margin-bottom: 7px;
+        }
+
+        .topbar p {
+            color: #7c8495;
+            font-size: 14px;
+        }
+
+        .profile {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #263b63;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        /* Statistics */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            border: 1px solid #edf0f5;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 7px 20px rgba(0,0,0,0.08);
+        }
+
+        .stat-card p {
+            color: #7b8495;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h2 {
+            font-size: 32px;
+            color: #1d3765;
+        }
+
+        /* Panel */
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            border: 1px solid #edf0f5;
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .panel-heading h2 {
+            font-size: 20px;
+            color: #172440;
+        }
+
+        /* Button */
+        .primary-btn {
+            display: inline-block;
+            background: #244c91;
+            color: white;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .primary-btn:hover {
+            background: #17376f;
+        }
+
+        /* Table */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        thead {
+            background: #f5f7fb;
+        }
+
+        th {
+            color: #596477;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+            padding: 16px;
+        }
+
+        td {
+            padding: 17px 16px;
+            font-size: 14px;
+            color: #424b5d;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        tbody tr:hover {
+            background: #f9faff;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1000px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main-content {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+            }
+
+            .sidebar-subtitle {
+                margin-bottom: 15px;
+            }
+
+            .sidebar nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .sidebar nav a {
+                padding: 10px;
+                font-size: 13px;
+            }
+
+            .main-content {
+                padding: 18px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .panel-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>RecruitPro</h2>
+        <p class="sidebar-subtitle">Recruitment System</p>
+
+        <nav>
+            <a class="active" href="index.html">Dashboard</a>
+            <a href="/job_management">Job Management</a>
+            <a href="/applyjobs">Apply Jobs</a>
+            <a href="/applicants">Applicants</a>
+            <a href="/calling">Calling Management</a>
+            <a href="/interviews">Interviews</a>
+            <a href="/report">Reports</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to your recruitment workspace.</p>
+            </div>
+
+            <div class="profile">HR Manager</div>
+        </header>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Jobs</p>
+                <h2 id="totalJobs"><%= jobs.length %></h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Applicants</p>
+                <h2><%= applicants.length %></h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Shortlisted</p>
+                <h2>0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Interviews</p>
+                <h2><%= interviews.length %></h2>
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-heading">
+                <h2>Recent Job Postings</h2>
+                <a href="/job_management" class="primary-btn">Add New Job</a>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Job Title</th>
+                            <th>Location</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <div id="jobTableBody">
+<tbody id="jobTable">
+                        <% if (jobs.length === 0) { %>
+                            <tr><td colspan="7">No jobs found.</td></tr>
+                        <% } else { %>
+                            <% jobs.forEach(job => { %>
+                                <tr>
+                                    <td><%= job.title %></td>
+                                    <td><%= job.location %></td>
+                                    <td><%= job.employmentType %></td>
+                                    <td><%= job.experience %></td>
+                                    <td><%= job.postingStatus %></td>
+                                    <td>
+                                        <% if (job.indeedLink) { %>
+                                            <a href="<%= job.indeedLink %>" target="_blank" rel="noopener noreferrer">View Link</a>
+                                        <% } else { %>
+                                            -
+                                        <% } %>
+                                    </td>
+                                    <td>-</td>
+                                </tr>
+                            <% }); %>
+                        <% } %>
+                    </tbody>
+                    </div>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script >
+const Job=require('../model/model1');
+
+</script>
+
+</body>
+</html>

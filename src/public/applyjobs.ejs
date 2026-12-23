@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Jobs</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #222;
+        }
+
+        .jobs-container {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .job-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        .job-card h2 {
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+
+        .job-card p {
+            margin: 10px 0;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .apply-btn:hover {
+            background: #1746a2;
+        }
+
+        .no-jobs {
+            text-align: center;
+            color: #777;
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Available Jobs</h1>
+<a href="/" class="back-btn">
+            Back to Dashboard
+        </a>
+    <div class="jobs-container">
+
+        <% if (jobs.length > 0) { %>
+
+            <% jobs.forEach(job => { %>
+
+                <div class="job-card">
+
+                    <h2><%= job.title %></h2>
+
+                    <p>
+                        <strong>Location:</strong>
+                        <%= job.location %>
+                    </p>
+
+                    <p>
+                        <strong>Description:</strong>
+                        <%= job.description %>
+                    </p>
+
+                    <p>
+                        <strong>Experience:</strong>
+                        <%= job.experience %>
+                    </p>
+
+                    <p>
+                        <strong>Employment Type:</strong>
+                        <%= job.employmentType %>
+                    </p>
+
+                    <p>
+                        <strong>Salary:</strong>
+                        <%= job.salary %>
+                    </p>
+
+                    <a href="/applyjobs/apply/<%= job._id %>" class="apply-btn">
+                        Apply Now
+                    </a>
+
+                </div>
+
+            <% }) %>
+
+        <% } else { %>
+
+            <h2 class="no-jobs">No jobs available right now.</h2>
+
+        <% } %>
+
+    </div>
+
+</body>
+</html>
